@@ -1,0 +1,43 @@
+{
+  "selected_candidate": "sg_stat_p075",
+  "selection_rule": "max PESQ_WB on val (848 records), tie-breaker STOI, without clean reference",
+  "config": {
+    "stationary": true,
+    "prop_decrease": 0.75,
+    "n_std_thresh_stationary": 1.5
+  },
+  "val_summary": {
+    "method": "spectral_gating",
+    "split": "val",
+    "total_records": 848,
+    "valid_records": 848,
+    "failed_records": 0,
+    "pesq_wb_mean": 1.8188,
+    "stoi_mean": 0.8677,
+    "si_sdr_db_mean": 6.9247,
+    "rtf_cpu": 0.010857
+  },
+  "all_candidates_val": [
+    {
+      "candidate": "sg_stat_p075",
+      "pesq_wb": 1.8188,
+      "stoi": 0.8677,
+      "si_sdr_db": 6.9247,
+      "rtf_cpu": 0.010857
+    },
+    {
+      "candidate": "sg_nonstat_p080",
+      "pesq_wb": 1.8077,
+      "stoi": 0.8677,
+      "si_sdr_db": 7.0334,
+      "rtf_cpu": 0.011206
+    },
+    {
+      "candidate": "sg_stat_p090",
+      "pesq_wb": 1.7895,
+      "stoi": 0.8568,
+      "si_sdr_db": 5.4226,
+      "rtf_cpu": 0.010012
+    }
+  ]
+}

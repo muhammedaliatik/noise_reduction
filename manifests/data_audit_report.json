@@ -1,0 +1,36 @@
+{
+  "dataset": "JacobLinCool/VoiceBank-DEMAND-16k",
+  "official_logs": "Edinburgh DataShare handle 10283/2791 logfiles.zip (log_trainset_28spk.txt, log_testset.txt)",
+  "sampling_rate_hz": 16000,
+  "format": "16-bit PCM Mono WAV",
+  "splits": {
+    "train": 10724,
+    "val": 848,
+    "test": 824
+  },
+  "speaker_counts": {
+    "train": 26,
+    "val": 2,
+    "test": 2
+  },
+  "speaker_overlap_check": 0,
+  "unmatched_log_labels": 0,
+  "duplicate_log_entries": 0,
+  "audio_anomalies_count": 0,
+  "clipped_noisy_count": 0,
+  "official_test_grid": {
+    "noises": {
+      "bus": 164,
+      "cafe": 164,
+      "living": 166,
+      "office": 164,
+      "psquare": 166
+    },
+    "snr_db": {
+      "2.5": 207,
+      "7.5": 206,
+      "12.5": 207,
+      "17.5": 204
+    }
+  }
+}

@@ -1,0 +1,32 @@
+# Ses dosyaları ve veri setleri (Google Drive ve Colab /content/data üzerinde tutulur)
+*.wav
+*.mp3
+*.flac
+*.ogg
+data/
+vbd_logs/
+tmp_*/
+
+# Model ağırlıkları ve büyük arşivler (Google Drive 03_checkpoints/ altında tutulur)
+*.pt
+*.pth
+*.th
+*.tar
+*.ckpt
+*.safetensors
+*.h5
+*.hdf5
+*.zip
+
+# Geçici Office ve sistem dosyaları
+~$*
+/*.docx
+.DS_Store
+Thumbs.db
+
+# Python / Jupyter önbellekleri
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/

@@ -1,0 +1,23 @@
+{
+  "seed": 42,
+  "dataset": "JacobLinCool/VoiceBank-DEMAND-16k",
+  "sampling_rate_hz": 16000,
+  "val_speakers": [
+    "p230",
+    "p274"
+  ],
+  "test_speakers": [
+    "p232",
+    "p257"
+  ],
+  "split_counts": {
+    "train": 10724,
+    "val": 848,
+    "test": 824
+  },
+  "split_hours": {
+    "train": 8.64,
+    "val": 0.75,
+    "test": 0.58
+  }
+}

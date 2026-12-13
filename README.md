@@ -1,1 +1,66 @@
-# noise_reduction
+# Konuşma Sinyallerinde Gürültü Azaltma Yöntemlerinin Karşılaştırılması ve Transfer Öğrenmenin Performansa Etkisi
+
+**Ders:** Ses İşleme Proje Çalışması  
+**Ekip:** Muhammed Ali Atik (Mali) · Bayram Enes Atay · Zhanarbek Turdimatov (Caner)  
+**Veri Seti:** VoiceBank + DEMAND (`16 kHz, 16-bit PCM Mono WAV` — `JacobLinCool/VoiceBank-DEMAND-16k` + Resmî `logfiles.zip`)  
+**Ortak Hakem Metrikleri:** `PESQ (Wideband, 16 kHz)` · `STOI` · `SI-SDR (dB)` · `RTF (Real-Time Factor)`
+
+---
+
+## 1. Ortak Sistem Mimarisi
+
+```text
+VoiceBank + DEMAND (16 kHz Mono WAV)
+       │
+       ▼
+Kilitli Veri Ayrımı: Train (10.724, 26 spk) / Val (848, 2 spk) / Test (824, 2 spk - Kilitli)
+       │
+       ├──► [1] İşlenmemiş Gürültülü Giriş  (main - Ortak Alt Sınır)    ──┐
+       ├──► [2] Spectral Gating             (main - Klasik DSP)         ──┤
+       ├──► [3] Küçük 2D STFT U-Net         (branch: unet   - Mali)     ──┼──► shared/evaluate.py
+       ├──► [4] Demucs dns48                (branch: demucs - Bayram)   ──┤    PESQ / STOI / SI-SDR / RTF
+       └──► [5] GTCRN DNS3                  (branch: gtcrn  - Caner)    ──┘
+```
+
+- **Ayrıntılı Deney ve Mimari Planı:** [`Mimari_ve_Deney_Plani.md`](Mimari_ve_Deney_Plani.md)
+- **Önemli Kural:** Tüm model seçimi, eşik belirleme ve erken durdurma **yalnızca `val` (848 kayıt: `p230`, `p274`)** kümesinde yapılır. Resmî **`test` (824 kayıt)** ve **Türkçe test** kümeleri ayarlar kilitlendikten sonra en son aşamada çalıştırılır.
+
+---
+
+## 2. Branch Yapısı ve Ekip Çalışma Kuralı
+
+Her mimari kendi branch’inde ve kendi klasöründe geliştirilir (dönem sonunda `main`’e sıfır çakışmayla merge edilir):
+
+| Branch | Sorumlu | Klasör | İçerik |
+| :--- | :--- | :--- | :--- |
+| **`main`** | Ortak | `shared/`, `manifests/` | Veri hazırlama, kilitli konuşmacı/eşik dosyaları, `evaluate.py`, `Spectral Gating` |
+| **`unet`** | Mali | `unet/` | Küçük 2D STFT U-Net (sıfırdan eğitim, pilot kayıp ablasyonu + 20 epoch tam eğitim) |
+| **`demucs`** | Bayram | `demucs/` | Demucs `dns48` (E0 Zero-Shot + E1–E6 Fine-Tune deneyleri) |
+| **`gtcrn`** | Caner | `gtcrn/` | GTCRN `DNS3` (E0 Zero-Shot + E1–E6 Fine-Tune deneyleri + literatür tablosu) |
+
+### Yeni Mimari Branch’i Açmak İçin (Bayram & Caner)
+```bash
+git clone https://github.com/muhammedaliatik/noise_reduction.git
+cd noise_reduction
+git checkout main
+git pull origin main
+
+# Bayram için:
+git checkout -b demucs
+
+# Caner için:
+git checkout -b gtcrn
+```
+
+> **Not:** `.wav` ses çıktıları ve `.pt / .th / .tar` model ağırlıkları `.gitignore` ile hariç tutulmuştur; tüm büyük dosyalar ortak Google Drive klasöründe (`Gürültü Azaltma Projesi - Ses İşleme`) saklanır.
+
+---
+
+## 3. Doğrulanan Ortak Taban Skorlar (`val`, 848 Kayıt)
+
+| Koşul / Yöntem | Ayar | PESQ (WB) ↑ | STOI ↑ | SI-SDR (dB) ↑ | RTF ↓ | Durum |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **İşlenmemiş Gürültülü Giriş** | — | `1.5768` | `0.8702` | `6.32` | — | Doğrulandı (`848/848`) |
+| **Spectral Gating (`noisereduce`)** | `sg_stat_p075` (Kilitli) | `1.8188` | `0.8677` | `6.92` | `0.01086` *(CPU)* | Doğrulandı (`848/848`) |
+
+*(Model branch’lerindeki doğrulama sonuçları ilgili branch’in kendi klasöründeki `README.md` ve `results/` altında raporlanmaktadır.)*

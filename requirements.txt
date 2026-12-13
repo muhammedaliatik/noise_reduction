@@ -1,0 +1,10 @@
+numpy>=1.24.0
+pandas>=2.0.0
+soundfile>=0.12.1
+scipy>=1.10.0
+tqdm>=4.65.0
+pesq>=0.0.4
+pystoi>=0.4.1
+noisereduce>=3.0.0
+datasets<4.0.0
+torch>=2.0.0
