@@ -1,0 +1,70 @@
+{
+  "owner": "Muhammed Ali Atik (Mali)",
+  "architecture": "SmallSTFTUNet2D (Scratch)",
+  "total_params": 1942289,
+  "trainable_params": 1942289,
+  "stft_config": {
+    "n_fft": 512,
+    "hop_length": 128,
+    "win_length": 512,
+    "window": "hann",
+    "input_compression": "mag ** 0.3",
+    "mask_activation": "sigmoid",
+    "phase_reconstruction": "noisy_phase"
+  },
+  "training_config": {
+    "seed": 42,
+    "segment_samples": 32000,
+    "segment_sec": 2.0,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "scheduler": "ReduceLROnPlateau(factor=0.5, patience=2)",
+    "grad_clip_max_norm": 5.0,
+    "device": "Tesla T4 (Google Colab)"
+  },
+  "pilot_ablation_val_848": [
+    {
+      "method": "unet_pilot_mag_l1",
+      "loss_mode": "mag_l1",
+      "epochs": 5,
+      "valid_records": 848,
+      "pesq_wb_mean": 2.1418,
+      "stoi_mean": 0.9029,
+      "si_sdr_db_mean": 13.6745,
+      "rtf_gpu": 0.001651
+    },
+    {
+      "method": "unet_pilot_compressed_hybrid",
+      "loss_mode": "compressed_hybrid",
+      "epochs": 5,
+      "valid_records": 848,
+      "pesq_wb_mean": 2.2631,
+      "stoi_mean": 0.9006,
+      "si_sdr_db_mean": 14.2696,
+      "rtf_gpu": 0.001549,
+      "selected": true
+    }
+  ],
+  "full_training_val_848": {
+    "method": "unet_scratch",
+    "loss_mode": "compressed_hybrid",
+    "epochs": 20,
+    "best_epoch": 20,
+    "final_train_loss": -0.30963,
+    "final_val_loss": -0.30746,
+    "valid_records": 848,
+    "failed_records": 0,
+    "pesq_wb_mean": 2.4222,
+    "stoi_mean": 0.9115,
+    "si_sdr_db_mean": 15.13,
+    "rtf_gpu": 0.002247
+  },
+  "drive_artifacts": {
+    "notebook": "U-Net/01_Mali_UNet.ipynb",
+    "checkpoints_dir": "U-Net/checkpoints/",
+    "val_outputs_wav_dir": "U-Net/outputs_val_wav/",
+    "per_sample_csv": "U-Net/per_sample_unet_scratch_val.csv"
+  }
+}
