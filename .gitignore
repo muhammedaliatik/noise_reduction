@@ -30,3 +30,8 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+
+# Web uygulamasının yerel model ağırlıkları ve bağımlılıkları
+web/.runtime/
+!web/static/demo/noisy.wav
+!web/static/demo/clean.wav

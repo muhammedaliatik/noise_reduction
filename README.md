@@ -64,3 +64,9 @@ git checkout -b gtcrn
 | **Spectral Gating (`noisereduce`)** | `sg_stat_p075` (Kilitli) | `1.8188` | `0.8677` | `6.92` | `0.01086` *(CPU)* | Doğrulandı (`848/848`) |
 
 *(Model branch’lerindeki doğrulama sonuçları ilgili branch’in kendi klasöründeki `README.md` ve `results/` altında raporlanmaktadır.)*
+
+## 4. SonicLab Web Laboratuvarı
+
+`web/` altında ses yükleme, mikrofon kaydı, dalga formu ve spektrogram analizi, model karşılaştırması ve gerçek model çıkarımı sunan yerel web uygulaması bulunur.
+
+PowerShell ile `.\web\start.ps1` çalıştırıldıktan sonra [http://127.0.0.1:7860](http://127.0.0.1:7860) adresine erişilebilir. Kurulum, Drive ağırlıkları ve API bilgileri [web/README.md](web/README.md) dosyasında açıklanmıştır.
