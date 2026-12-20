@@ -33,7 +33,9 @@
             <input type="file" accept="audio/*,.wav,.flac,.m4a,.mp3,.ogg" id="file-input" hidden>
           </div>
           <div class="source-buttons"><button id="record-button" class="secondary"><span class="record-dot"></span> Mikrofon</button><button id="sample-button" class="secondary">▶ Örnek ses</button></div>
-          <div class="file-info"><span class="file-icon">♫</span><div><strong id="file-name">Örnek ses</strong><small id="file-detail">Ses dosyası hazırlanıyor</small></div></div>
+          <label class="demo-picker" for="demo-select"><span>Gürültü örnekleri</span><select id="demo-select" aria-label="Örnek gürültü seçimi"></select></label>
+          <div class="file-info"><span class="file-icon">♫</span><div><strong id="file-name">Örnek ses</strong><small id="file-detail">Ses dosyası hazırlanıyor</small></div><a id="input-download" class="input-download" download="soniclab-orijinal.wav" hidden title="Orijinal sesi WAV olarak indir">↓ WAV</a></div>
+          <p id="dataset-attribution" class="sample-attribution" hidden>VoiceBank + DEMAND · <a href="https://doi.org/10.7488/ds/2117" target="_blank" rel="noopener">Veri kaynağı</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a></p>
           <div class="divider"></div>
           <div class="panel-heading"><span class="section-tag">YÖNTEM</span><h2>Model seçimi</h2></div>
           <div class="models" id="models" role="radiogroup" aria-label="Gürültü azaltma modeli">
@@ -56,7 +58,7 @@
           <div class="timeline" id="timeline"></div>
           <div class="transport"><button class="play-button" id="play-button" aria-label="Oynat" disabled>▶</button><button class="icon-button" id="restart-button" title="Başa dön" aria-label="Başa dön">↺</button><div class="time" id="time">00:00.0 <span>/</span> 00:00.0</div><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Ses konumu"><div class="legend"><span>−80</span><i></i><span>−20 dB</span></div></div>
           <audio id="audio" preload="metadata"></audio>
-          <div class="result-strip"><div><span class="section-tag">ÇIKTI</span><strong id="output-name">Henüz işlenmedi</strong></div><div><span class="section-tag">İŞLEM SÜRESİ</span><strong id="processing-time">—</strong></div><div><span class="section-tag">RTF</span><strong id="rtf">—</strong></div><a class="download" id="download" hidden download="soniclab-temiz.wav">↓ WAV indir</a></div>
+          <div class="result-strip"><div><span class="section-tag">ÇIKTI</span><strong id="output-name">Henüz işlenmedi</strong></div><div><span class="section-tag">İŞLEM SÜRESİ</span><strong id="processing-time">—</strong></div><div><span class="section-tag">RTF</span><strong id="rtf">—</strong></div><div id="reference-metric" hidden><span class="section-tag">SI-SDR · dB</span><strong id="live-sisdr">—</strong></div><a class="download" id="download" hidden download="soniclab-temiz.wav">↓ WAV indir</a></div>
         </section>
       </div>
       <section class="overview">

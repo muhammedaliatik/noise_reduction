@@ -82,3 +82,45 @@
 .bar-track i.best { background: #58715b; }
 thead { background: #eeeadd; color: #5a5d51; }
 td.best-val { color: #4f7050; }
+.input-download {
+  flex: none;
+  margin-left: auto;
+  padding: 5px 7px;
+  border: 1px solid #d9d3c5;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+  color: #a94928;
+  background: #fffdf7;
+  white-space: nowrap;
+}
+.input-download:hover { background: #eeeade; }
+.source-buttons .secondary { gap: 5px; }
+.sample-attribution {
+  margin-top: 8px;
+  color: #65685b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.sample-attribution a { color: #a94928; text-decoration: underline; }
+.result-strip { flex-wrap: wrap; }
+.demo-picker {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+  margin: 10px 0;
+}
+.demo-picker > span { color: #65685b; font-size: 11px; font-weight: 650; }
+.demo-picker select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #d9d3c5;
+  border-radius: 6px;
+  background: #fffdf7;
+  color: #242922;
+  font: 13px 'Segoe UI', Aptos, sans-serif;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.demo-picker select:disabled { opacity: .55; cursor: default; }
+.demo-picker select:focus-visible { outline: 2px solid #a94928; outline-offset: 2px; }

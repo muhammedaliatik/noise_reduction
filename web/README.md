@@ -38,4 +38,23 @@ git -C web/.runtime/gtcrn-source checkout 502ebfab64da7c4a9af78dcb9c6ceef1ebb01c
 
 Deney sayfasındaki skorlar yerel sonuç dosyaları ve [Drive doğrulama](https://drive.google.com/drive/folders/1ojEUkycTOLnCtybUha1zC_G-F1uzC5H4), [Demucs test](https://drive.google.com/drive/folders/1TRKfJj3YfSNzOa-a7TUUDa7te20uuqNj), [GTCRN test](https://drive.google.com/drive/folders/1d9yJ40H0pzbRy3EmmWGYeB2Uuzmi-eSc) özetlerinden alınmıştır. Canlı ses işleminde yalnızca işlem süresi ve RTF ölçülür. PESQ, STOI ve SI-SDR skorları temiz referans gerektiren veri kümesi ölçümleridir.
 
-Örnek ses ve temiz referans, kullanıcı tarafından sağlanan SonicLab HTML dosyasının içindeki sentetik demo sesleridir.
+Laboratuvardaki **Gürültü örnekleri** menüsünde VoiceBank + DEMAND veri setinin eğitimde kullanılan on gürültü türünden birer örnek ve eski sentetik oda uğultusu demosu bulunur. Veri seti örneklerinin tamamı proje manifestosunda `val`, `p230` konuşmacısı ve 5 dB SNR ile etiketlenmiştir. Her kaydın eşleşen temiz ve gürültülü WAV dosyaları `web/static/demo/` altında tutulur. Varsayılan örnek trafik kaydıdır.
+
+| Gürültü | Örnek ID | Hugging Face `train` satırı (0 tabanlı) |
+| --- | --- | ---: |
+| Trafik | `p230_297` | 1381 |
+| Kalabalık konuşması (babble) | `p230_344` | 1425 |
+| Kafeterya | `p230_306` | 1389 |
+| Araba | `p230_225` | 1313 |
+| Mutfak | `p230_391` | 1470 |
+| Toplantı | `p230_234` | 1321 |
+| Metro | `p230_323` | 1405 |
+| Restoran | `p230_201` | 1289 |
+| Konuşma spektrumlu gürültü (SSN) | `p230_411` | 1489 |
+| İstasyon | `p230_377` | 1457 |
+
+16 kHz ses çiftleri [JacobLinCool/VoiceBank-DEMAND-16k](https://huggingface.co/datasets/JacobLinCool/VoiceBank-DEMAND-16k) veri setinden [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) lisansı ile alınmıştır. Orijinal çalışma: Cassia Valentini-Botinhao (2017), *Noisy speech database for training speech enhancement algorithms and TTS models, 2016*, University of Edinburgh, [DOI 10.7488/ds/2117](https://doi.org/10.7488/ds/2117).
+
+Oda örneği, kullanıcı tarafından sağlanan SonicLab HTML dosyasının içindeki sentetik oda uğultusu ve temiz referansıdır.
+
+Örneklerde model çıktısının SI-SDR skoru eşleşen temiz referans kullanılarak hesaplanır. Kullanıcı ses dosyası yüklediğinde veya mikrofon kaydı yaptığında temiz referans bulunmadığı için bu alan gösterilmez. Orijinal giriş WAV dosyası, kaynak kartındaki indirme düğmesiyle alınabilir.

@@ -35,3 +35,5 @@ venv/
 web/.runtime/
 !web/static/demo/noisy.wav
 !web/static/demo/clean.wav
+!web/static/demo/*-noisy.wav
+!web/static/demo/*-clean.wav

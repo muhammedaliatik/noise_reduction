@@ -11,6 +11,24 @@ const metricInfo = {
 };
 const SAMPLE_RATE = 16000;
 const MAX_SECONDS = 120;
+
+function datasetDemo(kind, label, id) {
+  return { label, name: `${label} · ${id}`, noisy: `${kind}-noisy.wav`, clean: `${kind}-clean.wav`, detail: '5 dB SNR · val', dataset: true };
+}
+
+const demos = {
+  traffic: datasetDemo('traffic', 'Trafik', 'p230_297'),
+  babble: datasetDemo('babble', 'Kalabalık konuşması', 'p230_344'),
+  cafeteria: datasetDemo('cafeteria', 'Kafeterya', 'p230_306'),
+  car: datasetDemo('car', 'Araba', 'p230_225'),
+  kitchen: datasetDemo('kitchen', 'Mutfak', 'p230_391'),
+  meeting: datasetDemo('meeting', 'Toplantı', 'p230_234'),
+  metro: datasetDemo('metro', 'Metro', 'p230_323'),
+  restaurant: datasetDemo('restaurant', 'Restoran', 'p230_201'),
+  ssn: datasetDemo('ssn', 'Konuşma spektrumlu gürültü', 'p230_411'),
+  station: datasetDemo('station', 'İstasyon', 'p230_377'),
+  room: { label: 'Oda uğultusu (sentetik)', name: 'Oda uğultusu · Örnek ses', noisy: 'noisy.wav', clean: 'clean.wav', detail: 'sentetik demo', dataset: false }
+};
 let selectedModel = 'spectral_gating';
 let currentTrack = 'input';
 let models = {};
@@ -49,6 +67,7 @@ function setBusy(value) {
   busy = value;
   $('#dropzone').classList.toggle('busy', value);
   $('#sample-button').disabled = value || Boolean(recorder);
+  $('#demo-select').disabled = value || Boolean(recorder);
   $('#record-button').disabled = value;
   $$('.model').forEach((button) => button.disabled = value);
   $('#process-button').disabled = value || Boolean(recorder) || !tracks.input || !models[selectedModel]?.available;
@@ -154,11 +173,12 @@ function clearOutput() {
   $('#output-name').textContent = 'Henüz işlenmedi';
   $('#processing-time').textContent = '—';
   $('#rtf').textContent = '—';
+  $('#live-sisdr').textContent = '—';
   $('#download').hidden = true;
   $('.track[data-track="output"]').disabled = true;
 }
 
-async function setSource(file, name, reference = null) {
+async function setSource(file, name, reference = null, demo = null) {
   const version = ++sourceVersion;
   showError();
   if (file.size > 20_000_000) { showError('Dosya 20 MB sınırını aşıyor.'); return; }
@@ -169,23 +189,56 @@ async function setSource(file, name, reference = null) {
     if (version !== sourceVersion) return;
     audio.pause();
     putTrack('input', input);
+    $('#input-download').href = tracks.input.url;
+    $('#input-download').hidden = false;
     clearOutput();
     disposeTrack('reference');
     if (clean) putTrack('reference', clean);
     $('#file-name').textContent = name;
-    $('#file-detail').textContent = `${input.duration.toFixed(2)} s · 16 kHz · mono${clean ? ' · sentetik demo' : ''}`;
+    $('#file-detail').textContent = `${input.duration.toFixed(2)} s · 16 kHz · mono${demo ? ` · ${demo.detail}` : ''}`;
+    $('#dataset-attribution').hidden = !demo?.dataset;
+    $('#reference-metric').hidden = !clean;
     switchTrack('input', false);
   } catch (error) { showError(error.message || 'Ses dosyası açılamadı.'); }
   finally { if (version === sourceVersion) setBusy(false); }
 }
 
-async function loadSample() {
+async function loadSample(kind = 'traffic') {
   if (busy || recorder) return;
+  const demo = demos[kind];
+  if (!demo) return;
+  setBusy(true);
   try {
-    const [noisy, clean] = await Promise.all([fetch('/static/demo/noisy.wav'), fetch('/static/demo/clean.wav')]);
+    const [noisy, clean] = await Promise.all([fetch(`/static/demo/${demo.noisy}`), fetch(`/static/demo/${demo.clean}`)]);
     if (!noisy.ok || !clean.ok) throw new Error('Demo sesi bulunamadı. Kendi sesini yükleyebilirsin.');
-    await setSource(await noisy.blob(), 'Oda uğultusu · Örnek ses', await clean.blob());
+    await setSource(await noisy.blob(), demo.name, await clean.blob(), demo);
   } catch (error) { showError(error.message); }
+  finally { setBusy(false); }
+}
+
+function siSdr(reference, estimate) {
+  const length = Math.min(reference.length, estimate.length);
+  if (!length) return null;
+  let refSum = 0, estSum = 0;
+  for (let i = 0; i < length; i++) { refSum += reference[i]; estSum += estimate[i]; }
+  const refMean = refSum / length, estMean = estSum / length;
+  let refEnergy = 0, cross = 0;
+  for (let i = 0; i < length; i++) {
+    const r = reference[i] - refMean, e = estimate[i] - estMean;
+    refEnergy += r * r;
+    cross += r * e;
+  }
+  if (refEnergy < 1e-12) return null;
+  const scale = cross / refEnergy;
+  let noiseEnergy = 0, projectedEnergy = 0;
+  for (let i = 0; i < length; i++) {
+    const projected = scale * (reference[i] - refMean);
+    const residual = estimate[i] - estMean - projected;
+    projectedEnergy += projected * projected;
+    noiseEnergy += residual * residual;
+  }
+  if (noiseEnergy < 1e-12) return null;
+  return 10 * Math.log10((projectedEnergy + 1e-8) / (noiseEnergy + 1e-8));
 }
 
 async function processAudio() {
@@ -207,6 +260,13 @@ async function processAudio() {
     $('#output-name').textContent = labels[model];
     $('#processing-time').textContent = `${Number(response.headers.get('X-Processing-Seconds')).toFixed(3)} s`;
     $('#rtf').textContent = Number(response.headers.get('X-RTF')).toFixed(4);
+    const reference = tracks.reference?.samples;
+    if (reference) {
+      const score = siSdr(reference, result.samples);
+      const baseline = siSdr(reference, tracks.input.samples);
+      $('#live-sisdr').textContent = score == null ? '—' : `${score.toFixed(2)} dB`;
+      $('#live-sisdr').title = score == null || baseline == null ? '' : `Giriş: ${baseline.toFixed(2)} dB · Değişim: ${(score - baseline).toFixed(2)} dB`;
+    }
     $('#download').href = tracks.output.url;
     $('#download').download = `soniclab-${model}.wav`;
     $('#download').hidden = false;
@@ -408,7 +468,10 @@ $('#dropzone').addEventListener('dragleave', () => $('#dropzone').classList.remo
 $('#dropzone').addEventListener('drop', event => { event.preventDefault(); $('#dropzone').classList.remove('dragging'); if (!busy && !recorder && event.dataTransfer.files[0]) setSource(event.dataTransfer.files[0], event.dataTransfer.files[0].name); });
 $('#file-input').addEventListener('change', event => { if (event.target.files[0]) setSource(event.target.files[0], event.target.files[0].name); event.target.value = ''; });
 $('#record-button').addEventListener('click', recordAudio);
-$('#sample-button').addEventListener('click', loadSample);
+const demoSelect = $('#demo-select');
+demoSelect.replaceChildren(...Object.entries(demos).map(([kind, demo]) => new Option(demo.label, kind)));
+demoSelect.addEventListener('change', () => loadSample(demoSelect.value));
+$('#sample-button').addEventListener('click', () => loadSample(demoSelect.value));
 $('#process-button').addEventListener('click', processAudio);
 $('#play-button').addEventListener('click', () => { if (!audio.paused) audio.pause(); else audio.play().catch(() => showError('Ses oynatılamadı.')); });
 $('#restart-button').addEventListener('click', () => { if (tracks[currentTrack]) audio.currentTime = 0; });
@@ -422,5 +485,5 @@ window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer
 fetch('/static/results.json').then(response => response.json()).then(data => { results = data; buildStats(); renderComparison(); }).catch(() => {});
 renderExperiments();
 connect();
-loadSample();
+loadSample('traffic');
 navigate(location.hash.slice(1));
