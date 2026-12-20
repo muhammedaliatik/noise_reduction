@@ -62,14 +62,14 @@
         </section>
       </div>
       <section class="overview">
-        <div class="overview-header"><div><span class="section-tag">DOĞRULAMA SONUÇLARI</span><h2>Modellerin performansı</h2></div><button class="text-link" data-go="compare">Tüm sonuçları incele →</button></div>
+        <div class="overview-header"><div><span class="section-tag" id="overview-split-label">DOĞRULAMA SONUÇLARI</span><h2>Modellerin performansı</h2></div><button class="text-link" data-go="compare">Tüm sonuçları incele →</button></div>
         <div class="metric-cards" id="metric-cards"></div>
       </section>
     </section>
     <section class="page" id="compare-page" hidden>
       <div class="section-intro"><div class="kicker"><span></span> ORTAK DEĞERLENDİRME</div><h1>Model <em>karşılaştırma.</em></h1><p>VoiceBank + DEMAND veri setindeki ölçülmüş sonuçları karşılaştır.</p></div>
-      <div class="compare-controls"><div class="segments" id="split-tabs"><button class="active" data-split="val">Doğrulama · 848</button><button data-split="test">Resmî test · 824</button></div><div class="segments" id="metric-tabs"><button class="active" data-metric="pesq">PESQ</button><button data-metric="stoi">STOI</button><button data-metric="sisdr">SI-SDR</button><button data-metric="rtf">RTF</button></div></div>
-      <div class="panel comparison"><div class="overview-header"><div><h2 id="chart-title">PESQ (WB)</h2><p id="chart-description">Konuşma kalitesi · yüksek daha iyi</p></div></div><div id="chart" class="chart"></div><div class="table-scroll"><table><thead><tr><th>Yöntem / deney</th><th>PESQ ↑</th><th>STOI ↑</th><th>SI-SDR ↑</th><th>RTF ↓</th><th>Parametre</th></tr></thead><tbody id="results-table"></tbody></table></div><p class="table-note">RTF değerleri deneylerin kendi donanımında ölçülmüştür. Boş değerler henüz bu veri seti için raporlanmamıştır.</p></div>
+      <div class="compare-controls"><div class="segments" id="split-tabs"><button data-split="fair_test" hidden>Ortak test · 824</button><button class="active" data-split="val">Doğrulama · 848</button><button data-split="test">Önceki test · 824</button></div><div class="segments" id="metric-tabs"><button class="active" data-metric="pesq">PESQ</button><button data-metric="stoi">STOI</button><button data-metric="sisdr">SI-SDR</button><button data-metric="rtf" id="rtf-tab">RTF</button><button data-metric="rtf_gpu" hidden>GPU RTF</button></div></div>
+      <div class="panel comparison"><div class="overview-header"><div><h2 id="chart-title">PESQ (WB)</h2><p id="chart-description">Konuşma kalitesi · yüksek daha iyi</p></div></div><div id="chart" class="chart"></div><div class="table-scroll"><table><thead><tr><th>Yöntem / deney</th><th>PESQ ↑</th><th>STOI ↑</th><th>SI-SDR ↑</th><th id="rtf-column">RTF ↓</th><th id="gpu-rtf-column" hidden>GPU RTF ↓</th><th>Parametre</th></tr></thead><tbody id="results-table"></tbody></table></div><p id="comparison-note" class="table-note">RTF değerleri deneylerin kendi donanımında ölçülmüştür. Boş değerler henüz bu veri seti için raporlanmamıştır.</p></div>
     </section>
     <section class="page" id="experiments-page" hidden>
       <div class="section-intro"><div class="kicker"><span></span> ARAŞTIRMA PROTOKOLÜ</div><h1>Deney <em>defteri.</em></h1><p>Veri ayrımını, model mimarilerini ve transfer öğrenme deneylerini incele.</p></div>

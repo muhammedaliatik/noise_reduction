@@ -65,7 +65,31 @@ git checkout -b gtcrn
 
 *(Model branch’lerindeki doğrulama sonuçları ilgili branch’in kendi klasöründeki `README.md` ve `results/` altında raporlanmaktadır.)*
 
-## 4. SonicLab Web Laboratuvarı
+## 4. Resmî Test Sonuçları (824 kayıt)
+
+| Yöntem | PESQ (WB) ↑ | STOI ↑ | SI-SDR (dB) ↑ | RTF ↓ |
+| :--- | :---: | :---: | :---: | :--- |
+| Gürültülü giriş | 1.9707 | 0.9210 | 8.4455 | — |
+| Spectral Gating (`sg_stat_p075`) | 2.3432 | 0.9150 | 9.3718 | 0.011078 (CPU) |
+| U-Net Scratch (20 epoch) | 2.7190 | 0.9390 | 19.1503 | 0.008228 (RTX 3050 Laptop GPU) |
+
+Üç koşulda da 824/824 kayıt başarıyla ölçüldü. Sonuç özetleri ve kayıt bazlı CSV dosyaları [results/test_vb/](results/test_vb/) altında bulunmaktadır. Değerlendirmede `shared/evaluate.py` ve daha önce kilitlenen model ayarları kullanılmıştır.
+
+### Ortak donanım karşılaştırması
+
+Tüm yöntemlerin 824 test kaydındaki çıktı kalitesi aynı Intel i5-11400H işlemcide yeniden ölçülmüştür. Sinir ağlarının GPU hızları da aynı RTX 3050 Laptop GPU üzerinde ölçülmüştür. Sonuçlar 824/824 geçerli kayıttan hesaplanmıştır.
+
+| Yöntem | PESQ (WB) ↑ | STOI ↑ | SI-SDR (dB) ↑ | CPU RTF ↓ | GPU RTF ↓ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Gürültülü giriş | 1.9707 | 0.9210 | 8.4455 | — | — |
+| Spectral Gating | 2.3432 | 0.9150 | 9.3718 | 0.010860 | — |
+| U-Net Scratch | 2.7190 | 0.9390 | 19.1503 | 0.031257 | 0.008537 |
+| Demucs E6 | 2.7911 | 0.9457 | 19.7962 | 0.053890 | 0.011900 |
+| GTCRN E4 | 2.6660 | 0.9328 | 18.4660 | 0.032329 | 0.006758 |
+
+Ayrıntılı protokol ve ölçümler [results/test_vb/fair_comparison/](results/test_vb/fair_comparison/) altında yer alır.
+
+## 5. SonicLab Web Laboratuvarı
 
 `web/` altında ses yükleme, mikrofon kaydı, dalga formu ve spektrogram analizi, model karşılaştırması ve gerçek model çıkarımı sunan yerel web uygulaması bulunur.
 

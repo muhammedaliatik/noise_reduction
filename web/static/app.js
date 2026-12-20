@@ -7,8 +7,10 @@ const metricInfo = {
   pesq: ['PESQ (WB)', 'Konuşma kalitesi · yüksek daha iyi', 4, 4.5],
   stoi: ['STOI', 'Konuşma anlaşılırlığı · yüksek daha iyi', 4, 1],
   sisdr: ['SI-SDR (dB)', 'Sinyal-gürültü ayrımı · yüksek daha iyi', 2, 22],
-  rtf: ['RTF', 'İşlem süresi / ses süresi · düşük daha iyi', 5, 0.012]
+  rtf: ['RTF', 'İşlem süresi / ses süresi · düşük daha iyi', 5, 0.012],
+  rtf_gpu: ['GPU RTF', 'Aynı GPU üzerinde işlem süresi / ses süresi · düşük daha iyi', 5, 0.012]
 };
+const metricKeys = ['pesq', 'stoi', 'sisdr', 'rtf'];
 const SAMPLE_RATE = 16000;
 const MAX_SECONDS = 120;
 
@@ -411,25 +413,37 @@ function formatMetric(value, name) { return value == null ? '—' : Number(value
 
 function buildStats() {
   if (!results) return;
-  const val = results.val;
-  const titles = ['PESQ · Konuşma kalitesi', 'STOI · Anlaşılırlık', 'SI-SDR · Sinyal ayrımı', 'RTF · İşlem hızı'];
-  $('#metric-cards').replaceChildren(...Object.entries(metricInfo).map(([key, config], index) => {
-    const available = val.filter((row) => row[key] != null);
+  const common = Boolean(results.fair_test);
+  const rows = results.fair_test || results.val;
+  $('#overview-split-label').textContent = common ? 'ORTAK TEST SONUÇLARI' : 'DOĞRULAMA SONUÇLARI';
+  const titles = ['PESQ · Konuşma kalitesi', 'STOI · Anlaşılırlık', 'SI-SDR · Sinyal ayrımı', common ? 'CPU RTF · İşlem hızı' : 'RTF · İşlem hızı'];
+  $('#metric-cards').replaceChildren(...metricKeys.map((key, index) => {
+    const config = metricInfo[key];
+    const available = rows.filter((row) => row[key] != null);
     const winner = available.reduce((best, row) => key === 'rtf' ? row[key] < best[key] ? row : best : row[key] > best[key] ? row : best);
     const article = document.createElement('article'); article.className = 'metric-card';
-    article.innerHTML = `<header>${titles[index]}<b>${key === 'rtf' ? '↓' : '↑'}</b></header><strong>${formatMetric(winner[key], key)} ${key === 'sisdr' ? '<span>dB</span>' : ''}</strong><small>${winner.name} · val</small><div class="mini-bar"><i style="width:${Math.min(100, winner[key]/config[3]*100)}%"></i></div>`;
+    article.innerHTML = `<header>${titles[index]}<b>${key === 'rtf' ? '↓' : '↑'}</b></header><strong>${formatMetric(winner[key], key)} ${key === 'sisdr' ? '<span>dB</span>' : ''}</strong><small>${winner.name} · ${common ? 'test' : 'val'}</small><div class="mini-bar"><i style="width:${Math.min(100, winner[key]/config[3]*100)}%"></i></div>`;
     return article;
   }));
 }
 
 function renderComparison() {
   if (!results) return;
+  const common = split === 'fair_test';
+  if (!common && metric === 'rtf_gpu') metric = 'rtf';
   const rows = results[split], config = metricInfo[metric];
-  $('#chart-title').textContent = config[0];
-  $('#chart-description').textContent = config[1];
+  const columns = common ? [...metricKeys, 'rtf_gpu'] : metricKeys;
+  $('#rtf-tab').textContent = common ? 'CPU RTF' : 'RTF';
+  $('#rtf-column').textContent = common ? 'CPU RTF ↓' : 'RTF ↓';
+  $('#gpu-rtf-column').hidden = !common;
+  $('[data-metric="rtf_gpu"]').hidden = !common;
+  $$('#metric-tabs button').forEach(b => b.classList.toggle('active', b.dataset.metric === metric));
+  $('#chart-title').textContent = common && metric === 'rtf' ? 'CPU RTF' : config[0];
+  $('#chart-description').textContent = common && metric === 'rtf' ? 'Aynı CPU üzerinde işlem süresi / ses süresi · düşük daha iyi' : config[1];
+  $('#comparison-note').textContent = common ? '824 kayıt, aynı Intel i5-11400H işlemci, dört PyTorch iş parçacığı ve ortak native CPU hesaplama protokolü. GPU RTF, RTX 3050 Laptop GPU üzerinde ölçülen üç sinir ağı için raporlanır. Model yükleme, ısınma ve dosya G/Ç süreleri ölçüme dahil değildir.' : 'RTF değerleri deneylerin kendi donanımında ölçülmüştür. Ortak hız karşılaştırması için Ortak test sekmesini kullan.';
   const valid = rows.filter((row) => row[metric] != null);
   const max = Math.max(config[3], ...valid.map((row) => row[metric]));
-  const best = (key) => { const numbers = rows.map(row => row[key]).filter(v => v != null); return key === 'rtf' ? Math.min(...numbers) : Math.max(...numbers); };
+  const best = (key) => { const numbers = rows.map(row => row[key]).filter(v => v != null); return key.startsWith('rtf') ? Math.min(...numbers) : Math.max(...numbers); };
   $('#chart').replaceChildren(...valid.map((row) => {
     const element = document.createElement('div'); element.className = 'bar-row';
     element.innerHTML = `<span>${row.name}</span><div class="bar-track"><i class="${row[metric] === best(metric) ? 'best' : ''}" style="width:${Math.max(1,row[metric]/max*100)}%"></i></div><span class="bar-value">${formatMetric(row[metric],metric)}</span>`;
@@ -437,16 +451,16 @@ function renderComparison() {
   }));
   $('#results-table').replaceChildren(...rows.map((row) => {
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td>${row.name}</td>${Object.keys(metricInfo).map(key => `<td class="${row[key] != null && row[key] === best(key) ? 'best-val' : ''}">${formatMetric(row[key],key)}</td>`).join('')}<td>${row.params}</td>`;
+    tr.innerHTML = `<td>${row.name}</td>${columns.map(key => `<td class="${row[key] != null && row[key] === best(key) ? 'best-val' : ''}">${formatMetric(row[key],key)}</td>`).join('')}<td>${row.params}</td>`;
     return tr;
   }));
 }
 
 function renderExperiments() {
   const entries = [
-    ['Spectral Gating', 'Kilitli DSP ayarı', 'stationary=True · prop_decrease=0.75 · n_std_thresh_stationary=1.5'],
-    ['2D STFT U-Net', 'Mali · Scratch · 20 epoch', 'İki pilot kayıp deneyi. Seçilen compressed hybrid kaybıyla eğitim tamamlandı. PESQ 2.4222 (val).'],
-    ['Demucs dns48', 'Bayram · E0, E1, E3, E5, E6, E7 deneyleri', 'E6 fine-tune için PESQ 2.5559 (val), 2.7912 (test). E0 zero-shot ile kıyaslanabilir.'],
+    ['Spectral Gating', 'Kilitli DSP ayarı', 'stationary=True · prop_decrease=0.75 · n_std_thresh_stationary=1.5. PESQ 1.8188 (val), 2.3432 (test).'],
+    ['2D STFT U-Net', 'Mali · Scratch · 20 epoch', 'İki pilot kayıp deneyi. Seçilen compressed hybrid kaybıyla eğitim tamamlandı. PESQ 2.4222 (val), 2.7190 (test).'],
+    ['Demucs dns48', 'Bayram · E0, E1, E3, E5, E6, E7 deneyleri', 'E6 fine-tune için PESQ 2.5559 (val), 2.7911 (ortak test). E0 zero-shot ile kıyaslanabilir.'],
     ['GTCRN DNS3', 'Caner · E0–E4', 'E4 ağırlığıyla PESQ 2.2019 (val), 2.6660 (test). E3 doğrulamada PESQ 2.2058 aldı.']
   ];
   $('#experiment-list').replaceChildren(...entries.map(([name,title,description]) => {
@@ -482,7 +496,16 @@ $('#split-tabs').addEventListener('click', event => { if (!event.target.dataset.
 $('#metric-tabs').addEventListener('click', event => { if (!event.target.dataset.metric) return; metric = event.target.dataset.metric; $$('#metric-tabs button').forEach(b => b.classList.toggle('active', b.dataset.metric === metric)); renderComparison(); });
 let resizeTimer;
 window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(drawPlots, 100); });
-fetch('/static/results.json').then(response => response.json()).then(data => { results = data; buildStats(); renderComparison(); }).catch(() => {});
+fetch('/static/results.json').then(response => response.json()).then(data => {
+  results = data;
+  if (data.fair_test) {
+    split = 'fair_test';
+    $('[data-split="fair_test"]').hidden = false;
+    $$('#split-tabs button').forEach(b => b.classList.toggle('active', b.dataset.split === split));
+  }
+  buildStats();
+  renderComparison();
+}).catch(() => {});
 renderExperiments();
 connect();
 loadSample('traffic');

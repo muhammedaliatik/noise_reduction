@@ -1,0 +1,26 @@
+{
+  "method": "spectral_gating",
+  "split": "test",
+  "timestamp_utc": "2026-12-20T18:01:09.568653Z",
+  "total_records": 824,
+  "valid_records": 824,
+  "failed_records": 0,
+  "clipped_records": 0,
+  "pesq_wb_mean": 2.3432,
+  "pesq_wb_std": 0.7736,
+  "stoi_mean": 0.915,
+  "stoi_std": 0.0682,
+  "si_sdr_db_mean": 9.3718,
+  "si_sdr_valid_count": 824,
+  "rtf": 0.011078,
+  "total_params": 0,
+  "trainable_params": 0,
+  "fixed_delay_samples": 0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.12.10",
+  "pred_dir": "C:\\is\\SesIslemeProje\\web\\.runtime\\final_test\\predictions\\spectral_gating",
+  "extra_meta": {
+    "device": "CPU",
+    "configuration": "sg_stat_p075"
+  }
+}

@@ -40,7 +40,7 @@ def index():
 
 
 @lru_cache(maxsize=None)
-def get_engine(method):
+def get_engine(method, device_preference="auto", cpu_threads=4):
     if method == "spectral_gating":
         import noisereduce as nr
 
@@ -59,9 +59,15 @@ def get_engine(method):
     checkpoint_path = WEIGHTS / MODEL_FILES[method]
     if not checkpoint_path.is_file():
         raise FileNotFoundError(f"Model ağırlığı bulunamadı: {checkpoint_path.name}")
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if device_preference == "auto":
+        device_preference = "cuda" if torch.cuda.is_available() else "cpu"
+    if device_preference not in {"cpu", "cuda"}:
+        raise ValueError(f"Unknown inference device: {device_preference}")
+    if device_preference == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("CUDA is not available")
+    device = torch.device(device_preference)
     if device.type == "cpu":
-        torch.set_num_threads(min(4, os.cpu_count() or 1))
+        torch.set_num_threads(min(cpu_threads, os.cpu_count() or 1))
     checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
 
     if method == "unet":

@@ -1,0 +1,76 @@
+{
+  "split": "test",
+  "record_count": 824,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "cpu_threads": 4,
+  "library_threads": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "mkldnn_enabled": false,
+  "torch_version": "2.11.0+cu128",
+  "warmup_records": 5,
+  "timing_protocol": "Full utterance, batch size 1; input/output in host memory. Includes model computation, STFT/iSTFT and applicable GPU transfers; excludes WAV I/O, model loading, evaluation and warm-up.",
+  "methods": {
+    "spectral_gating": {
+      "cpu": {
+        "device": "CPU",
+        "processing_seconds": 22.501518,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.01086,
+        "record_count": 824
+      }
+    },
+    "unet_scratch": {
+      "cpu": {
+        "device": "CPU",
+        "processing_seconds": 64.764689,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.031257,
+        "record_count": 824
+      },
+      "gpu": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "processing_seconds": 17.688111,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.008537,
+        "record_count": 824
+      }
+    },
+    "demucs_E6": {
+      "cpu": {
+        "device": "CPU",
+        "processing_seconds": 111.661177,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.05389,
+        "record_count": 824
+      },
+      "gpu": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "processing_seconds": 24.658089,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.0119,
+        "record_count": 824
+      }
+    },
+    "gtcrn_E4": {
+      "cpu": {
+        "device": "CPU",
+        "processing_seconds": 66.986935,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.032329,
+        "record_count": 824
+      },
+      "gpu": {
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "processing_seconds": 14.003731,
+        "audio_seconds": 2072.03125,
+        "rtf": 0.006758,
+        "record_count": 824
+      }
+    }
+  }
+}

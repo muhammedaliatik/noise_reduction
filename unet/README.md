@@ -49,3 +49,14 @@ Bu modül, ön-eğitimli hazır modellerle (`Demucs dns48` ve `GTCRN DNS3`) adil
   - `checkpoints/unet_scratch_best.pt` (en iyi model ağırlığı)
   - `outputs_val_wav/` (848 adet `16 kHz PCM_16` temizlenmiş WAV)
   - `per_sample_unet_scratch_val.csv` (kayıt bazında tüm metrikler)
+
+## 5. Resmî Test (824 kayıt)
+
+20 epoch sonunda kilitlenen `unet_scratch_best.pt` ağırlığıyla 824 resmî test kaydı, 20 Aralık 2026'da ortak `evaluate.py` kullanılarak ölçüldü.
+
+| Yöntem | PESQ (WB) ↑ | STOI ↑ | SI-SDR (dB) ↑ | RTF ↓ |
+| :--- | :---: | :---: | :---: | :---: |
+| Gürültülü giriş | 1.9707 | 0.9210 | 8.4455 | — |
+| U-Net Scratch | 2.7190 | 0.9390 | 19.1503 | 0.008228 (RTX 3050 Laptop GPU) |
+
+824/824 geçerli kayıt, 0 başarısız kayıt ve 0 kırpılmış çıktı. Ayrıntılı sonuçlar [özet JSON](../results/test_vb/summary_unet_scratch_test.json) ve [kayıt bazlı CSV](../results/test_vb/per_sample_unet_scratch_test.csv) dosyalarında bulunur.
