@@ -26,7 +26,8 @@
     {"name":"Spectral Gating","pesq":2.3432,"stoi":0.915,"sisdr":9.3718,"rtf":0.01086,"rtf_gpu":null,"params":"0"},
     {"name":"U-Net Scratch","pesq":2.719,"stoi":0.939,"sisdr":19.1503,"rtf":0.031257,"rtf_gpu":0.008537,"params":"1.94M"},
     {"name":"Demucs E6","pesq":2.7911,"stoi":0.9457,"sisdr":19.7962,"rtf":0.05389,"rtf_gpu":0.0119,"params":"18.87M"},
-    {"name":"GTCRN E4","pesq":2.666,"stoi":0.9328,"sisdr":18.466,"rtf":0.032329,"rtf_gpu":0.006758,"params":"48.2K"}
+    {"name":"GTCRN E4 (önceki model)","pesq":2.666,"stoi":0.9328,"sisdr":18.466,"rtf":0.032329,"rtf_gpu":0.006758,"params":"48.2K"},
+    {"name":"GTCRN E6 · epoch 5 (test bekleniyor)","pesq":null,"stoi":null,"sisdr":null,"rtf":null,"rtf_gpu":null,"params":"48.2K"}
   ],
   "test": [
     {"name":"Gürültülü giriş","pesq":1.9707,"stoi":0.921,"sisdr":8.4455,"rtf":null,"params":"0"},

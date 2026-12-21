@@ -440,7 +440,7 @@ function renderComparison() {
   $$('#metric-tabs button').forEach(b => b.classList.toggle('active', b.dataset.metric === metric));
   $('#chart-title').textContent = common && metric === 'rtf' ? 'CPU RTF' : config[0];
   $('#chart-description').textContent = common && metric === 'rtf' ? 'Aynı CPU üzerinde işlem süresi / ses süresi · düşük daha iyi' : config[1];
-  $('#comparison-note').textContent = common ? '824 kayıt, aynı Intel i5-11400H işlemci, dört PyTorch iş parçacığı ve ortak native CPU hesaplama protokolü. GPU RTF, RTX 3050 Laptop GPU üzerinde ölçülen üç sinir ağı için raporlanır. Model yükleme, ısınma ve dosya G/Ç süreleri ölçüme dahil değildir.' : 'RTF değerleri deneylerin kendi donanımında ölçülmüştür. Ortak hız karşılaştırması için Ortak test sekmesini kullan.';
+  $('#comparison-note').textContent = common ? '824 kayıt, aynı Intel i5-11400H işlemci, dört PyTorch iş parçacığı ve ortak native CPU hesaplama protokolü. GPU RTF, RTX 3050 Laptop GPU üzerinde ölçülen üç sinir ağı için raporlanır. Model yükleme, ısınma ve dosya G/Ç süreleri ölçüme dahil değildir. GTCRN E4 önceki ortak test ölçümüdür. Laboratuvarda kullanılan GTCRN E6 (epoch 5) için ortak test sonuçları bekleniyor; doğrulama skorları Doğrulama sekmesindedir.' : 'RTF değerleri deneylerin kendi donanımında ölçülmüştür. Ortak hız karşılaştırması için Ortak test sekmesini kullan.';
   const valid = rows.filter((row) => row[metric] != null);
   const max = Math.max(config[3], ...valid.map((row) => row[metric]));
   const best = (key) => { const numbers = rows.map(row => row[key]).filter(v => v != null); return key.startsWith('rtf') ? Math.min(...numbers) : Math.max(...numbers); };
