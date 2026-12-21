@@ -21,7 +21,6 @@ Başlatma scripti eksik model ağırlıklarını aşağıdaki Drive bağlantıla
 | Spectral Gating | `noisereduce` ve ortak `spectral_gating_lock.json` ayarları | Gerekmiyor |
 | U-Net | Projedeki `unet/model.py` | [Scratch best](https://drive.google.com/file/d/15vIrYG0PfLDyyUO184r3H4kDxXlOc0hb/view) |
 | Demucs | `denoiser.pretrained.dns48(pretrained=False)` | [E6 best](https://drive.google.com/file/d/1NbuCa0_N-1TDe0SWNTD-gTnvAqW-yt6z/view) |
-| GTCRN | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) ve eğitim notebook'undaki STFT ayarları | [E4 best](https://drive.google.com/file/d/1LnW7G67k4tTqG3SbhXpvUDpHpB-5Xwol/view) |
 | GTCRN E6 (epoch 5) | Aynı GTCRN mimarisi ve STFT ayarları | [E6 epoch 5 best](https://drive.google.com/file/d/13xdu9U0hJoz8V_duH4ssVGkxbY4IdM8u/view) |
 
 Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle ve GTCRN deposunu klonla. Başlatma scripti ağırlıkları aşağıdaki adlarla kaydeder. Gerekirse aynı konuma elle de yerleştirilebilirler.
@@ -29,11 +28,10 @@ Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altın
 ```text
 web/.runtime/model_weights/unet_scratch_best.pt
 web/.runtime/model_weights/demucs_E6_best.pt
-web/.runtime/model_weights/gtcrn_E4_best.pt
 web/.runtime/model_weights/gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b5_ep05_best.pt
 ```
 
-GTCRN E5, E6 ve E7 doğrulama özetleri `results/val/gtcrn_dns3/` dizinindedir. E6 epoch 5, mevcut yeni deneylerin en yüksek doğrulama PESQ değerine (2.2154) sahiptir ve laboratuvarda ayrı seçenek olarak kullanılabilir. Ortak test sonuçlarında önceki E4 ağırlığının ölçümleri yer alır. E6'nın ortak test ölçümü henüz yapılmadı.
+GTCRN E5, E6 ve E7 doğrulama özetleri `results/val/gtcrn_dns3/` dizinindedir. E6 epoch 5, mevcut yeni deneylerin en yüksek doğrulama PESQ değerine (2.2154) sahiptir ve laboratuvardaki GTCRN seçeneğidir. Ortak test sonuçlarında önceki E4 ağırlığının ölçümleri yer alır. E6'nın ortak test ölçümü henüz yapılmadı. Eski ortak testi yeniden üretmek için [E4 best](https://drive.google.com/file/d/1LnW7G67k4tTqG3SbhXpvUDpHpB-5Xwol/view) ağırlığını `web/.runtime/model_weights/gtcrn_E4_best.pt` konumuna yerleştir.
 
 ```powershell
 git clone https://github.com/Xiaobin-Rong/gtcrn.git web/.runtime/gtcrn-source

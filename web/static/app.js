@@ -2,7 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const audio = $('#audio');
 const tracks = { input: null, output: null, reference: null };
-const labels = { spectral_gating: 'Spectral Gating', unet: '2D STFT U-Net', demucs: 'Demucs E6', gtcrn: 'GTCRN E4', gtcrn_e6: 'GTCRN E6 · epoch 5' };
+const labels = { spectral_gating: 'Spectral Gating', unet: '2D STFT U-Net', demucs: 'Demucs E6', gtcrn_e6: 'GTCRN E6 · epoch 5' };
 const metricInfo = {
   pesq: ['PESQ (WB)', 'Konuşma kalitesi · yüksek daha iyi', 4, 4.5],
   stoi: ['STOI', 'Konuşma anlaşılırlığı · yüksek daha iyi', 4, 1],

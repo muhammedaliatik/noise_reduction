@@ -19,13 +19,13 @@ sys.path.insert(0, str(RUNTIME / "gtcrn-source"))
 import numpy as np
 from flask import Flask, jsonify, request, send_file
 from scipy.io import wavfile
-from web.model_weights import CHECKPOINTS, WEIGHTS
+from web.model_weights import ACTIVE_CHECKPOINTS, CHECKPOINTS, WEIGHTS
 
 SR = 16000
 MAX_SECONDS = 120
 LOCK = threading.Lock()
 MODEL_FILES = {method: checkpoint[0] for method, checkpoint in CHECKPOINTS.items()}
-MODELS = ("spectral_gating", "unet", "demucs", "gtcrn", "gtcrn_e6")
+MODELS = ("spectral_gating", *ACTIVE_CHECKPOINTS)
 app = Flask(__name__, static_folder=str(WEB_DIR / "static"))
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 

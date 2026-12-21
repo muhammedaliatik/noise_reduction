@@ -31,6 +31,7 @@ CHECKPOINTS = {
         "bc489ffc558f041e6f9af560742429611e38165693ac1b57fb9564f35a529917",
     ),
 }
+ACTIVE_CHECKPOINTS = ("unet", "demucs", "gtcrn_e6")
 
 
 def file_sha256(path):
@@ -61,7 +62,7 @@ def ensure_weight(method, directory=WEIGHTS):
 
 
 def main():
-    missing = [method for method, (name, _, _) in CHECKPOINTS.items() if not (WEIGHTS / name).is_file()]
+    missing = [method for method in ACTIVE_CHECKPOINTS if not (WEIGHTS / CHECKPOINTS[method][0]).is_file()]
     if not missing:
         print("Tüm model ağırlıkları hazır.")
         return 0
