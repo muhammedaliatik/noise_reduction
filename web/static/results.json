@@ -11,7 +11,15 @@
     {"name":"GTCRN E1","pesq":2.2025,"stoi":0.8879,"sisdr":13.4089,"rtf":0.004113,"params":"48.2K"},
     {"name":"GTCRN E2","pesq":2.2048,"stoi":0.889,"sisdr":13.4536,"rtf":0.004141,"params":"48.2K"},
     {"name":"GTCRN E3","pesq":2.2058,"stoi":0.889,"sisdr":13.377,"rtf":0.00414,"params":"48.2K"},
-    {"name":"GTCRN E4","pesq":2.2019,"stoi":0.8887,"sisdr":13.6089,"rtf":0.00415,"params":"48.2K"}
+    {"name":"GTCRN E4","pesq":2.2019,"stoi":0.8887,"sisdr":13.6089,"rtf":0.00415,"params":"48.2K"},
+    {"name":"GTCRN E5 · epoch 10","pesq":2.2035,"stoi":0.8903,"sisdr":13.634,"rtf":0.00461,"params":"48.2K"},
+    {"name":"GTCRN E5 · epoch 20","pesq":2.2125,"stoi":0.8902,"sisdr":13.7449,"rtf":0.003843,"params":"48.2K"},
+    {"name":"GTCRN E6 · epoch 10","pesq":2.2049,"stoi":0.8883,"sisdr":13.4829,"rtf":0.003855,"params":"48.2K"},
+    {"name":"GTCRN E6 · epoch 18","pesq":2.2112,"stoi":0.889,"sisdr":13.6053,"rtf":0.004009,"params":"48.2K"},
+    {"name":"GTCRN E6 · epoch 30","pesq":2.2147,"stoi":0.8893,"sisdr":13.7212,"rtf":0.003876,"params":"48.2K"},
+    {"name":"GTCRN E6 · epoch 5","pesq":2.2154,"stoi":0.8883,"sisdr":13.3124,"rtf":0.004,"params":"48.2K"},
+    {"name":"GTCRN E7 · epoch 1 · babble","pesq":2.0467,"stoi":0.8789,"sisdr":9.6064,"rtf":0.004001,"params":"48.2K"},
+    {"name":"GTCRN E7 · epoch 30 · babble","pesq":1.9988,"stoi":0.8844,"sisdr":8.2639,"rtf":0.004114927561848515,"params":"48.2K"}
   ],
   "fair_test": [
     {"name":"Gürültülü giriş","pesq":1.9707,"stoi":0.921,"sisdr":8.4455,"rtf":null,"rtf_gpu":null,"params":"0"},

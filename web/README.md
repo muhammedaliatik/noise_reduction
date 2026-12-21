@@ -20,14 +20,18 @@ Arayüzü [http://127.0.0.1:7860](http://127.0.0.1:7860) adresinden aç. Başka 
 | U-Net | Projedeki `unet/model.py` | [Scratch best](https://drive.google.com/file/d/15vIrYG0PfLDyyUO184r3H4kDxXlOc0hb/view) |
 | Demucs | `denoiser.pretrained.dns48(pretrained=False)` | [E6 best](https://drive.google.com/file/d/1NbuCa0_N-1TDe0SWNTD-gTnvAqW-yt6z/view) |
 | GTCRN | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) ve eğitim notebook'undaki STFT ayarları | [E4 best](https://drive.google.com/file/d/1LnW7G67k4tTqG3SbhXpvUDpHpB-5Xwol/view) |
+| GTCRN E6 (epoch 5) | Aynı GTCRN mimarisi ve STFT ayarları | [Ortak Drive](https://drive.google.com/drive/u/0/folders/1Yzcn_3XrWIG39mD3cZMGNuk3N2RsAyqU) içindeki `03_checkpoints/gtcrn/gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42/` |
 
-Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle, belirtilen üç ağırlığı aşağıdaki adlarla yerleştir ve GTCRN deposunu klonla.
+Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle, belirtilen ağırlıkları aşağıdaki adlarla yerleştir ve GTCRN deposunu klonla.
 
 ```text
 web/.runtime/model_weights/unet_scratch_best.pt
 web/.runtime/model_weights/demucs_E6_best.pt
 web/.runtime/model_weights/gtcrn_E4_best.pt
+web/.runtime/model_weights/gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b5_ep05_best.pt
 ```
+
+GTCRN E5, E6 ve E7 doğrulama özetleri `results/val/gtcrn_dns3/` dizinindedir. E6 epoch 5, mevcut yeni deneylerin en yüksek doğrulama PESQ değerine (2.2154) sahiptir ve laboratuvarda ayrı seçenek olarak kullanılabilir. Ortak test sonuçlarında önceki E4 ağırlığının ölçümleri yer alır. E6'nın ortak test ölçümü henüz yapılmadı.
 
 ```powershell
 git clone https://github.com/Xiaobin-Rong/gtcrn.git web/.runtime/gtcrn-source

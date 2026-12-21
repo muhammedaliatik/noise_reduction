@@ -1,0 +1,22 @@
+{
+  "method": "gtcrn_dns3_E7_babble_steps2040_ep30_fixed",
+  "split": "val",
+  "timestamp_utc": "2026-12-21T07:51:15.461647Z",
+  "total_records": 848,
+  "valid_records": 848,
+  "failed_records": 0,
+  "clipped_records": 11,
+  "pesq_wb_mean": 1.9988,
+  "pesq_wb_std": 0.581,
+  "stoi_mean": 0.8844,
+  "stoi_std": 0.0887,
+  "si_sdr_db_mean": 8.2639,
+  "si_sdr_valid_count": 848,
+  "rtf": 0.004114927561848515,
+  "total_params": null,
+  "trainable_params": null,
+  "fixed_delay_samples": 0,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "pred_dir": "/content/out_val_gtcrn_dns3_E7_babble_steps2040_ep30_fixed"
+}

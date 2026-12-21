@@ -2,7 +2,7 @@ const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 const audio = $('#audio');
 const tracks = { input: null, output: null, reference: null };
-const labels = { spectral_gating: 'Spectral Gating', unet: '2D STFT U-Net', demucs: 'Demucs E6', gtcrn: 'GTCRN E4' };
+const labels = { spectral_gating: 'Spectral Gating', unet: '2D STFT U-Net', demucs: 'Demucs E6', gtcrn: 'GTCRN E4', gtcrn_e6: 'GTCRN E6 · epoch 5' };
 const metricInfo = {
   pesq: ['PESQ (WB)', 'Konuşma kalitesi · yüksek daha iyi', 4, 4.5],
   stoi: ['STOI', 'Konuşma anlaşılırlığı · yüksek daha iyi', 4, 1],
@@ -461,7 +461,7 @@ function renderExperiments() {
     ['Spectral Gating', 'Kilitli DSP ayarı', 'stationary=True · prop_decrease=0.75 · n_std_thresh_stationary=1.5. PESQ 1.8188 (val), 2.3432 (test).'],
     ['2D STFT U-Net', 'Mali · Scratch · 20 epoch', 'İki pilot kayıp deneyi. Seçilen compressed hybrid kaybıyla eğitim tamamlandı. PESQ 2.4222 (val), 2.7190 (test).'],
     ['Demucs dns48', 'Bayram · E0, E1, E3, E5, E6, E7 deneyleri', 'E6 fine-tune için PESQ 2.5559 (val), 2.7911 (ortak test). E0 zero-shot ile kıyaslanabilir.'],
-    ['GTCRN DNS3', 'Caner · E0–E4', 'E4 ağırlığıyla PESQ 2.2019 (val), 2.6660 (test). E3 doğrulamada PESQ 2.2058 aldı.']
+    ['GTCRN DNS3', 'Caner · E0–E7', 'E6 epoch 5 doğrulamada PESQ 2.2154 aldı. Ortak testteki GTCRN E4 skoru 2.6660; E6 için ortak test ölçümü bekleniyor.']
   ];
   $('#experiment-list').replaceChildren(...entries.map(([name,title,description]) => {
     const article = document.createElement('article'); article.className = 'experiment-entry';

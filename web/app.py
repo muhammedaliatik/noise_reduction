@@ -28,8 +28,9 @@ MODEL_FILES = {
     "unet": "unet_scratch_best.pt",
     "demucs": "demucs_E6_best.pt",
     "gtcrn": "gtcrn_E4_best.pt",
+    "gtcrn_e6": "gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b5_ep05_best.pt",
 }
-MODELS = ("spectral_gating", "unet", "demucs", "gtcrn")
+MODELS = ("spectral_gating", "unet", "demucs", "gtcrn", "gtcrn_e6")
 app = Flask(__name__, static_folder=str(WEB_DIR / "static"))
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024
 
@@ -92,7 +93,7 @@ def get_engine(method, device_preference="auto", cpu_threads=4):
         from gtcrn import GTCRN
 
         model = GTCRN()
-        model.load_state_dict(checkpoint["model_state_dict"])
+        model.load_state_dict(checkpoint["model"] if method == "gtcrn_e6" else checkpoint["model_state_dict"])
         window = torch.hann_window(512, device=device)
 
         def predict(x):

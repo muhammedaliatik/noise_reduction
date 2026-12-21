@@ -1,0 +1,22 @@
+{
+  "method": "gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b30_ep30",
+  "split": "val",
+  "timestamp_utc": "2026-12-21T07:39:53.651551Z",
+  "total_records": 848,
+  "valid_records": 848,
+  "failed_records": 0,
+  "clipped_records": 2,
+  "pesq_wb_mean": 2.2147,
+  "pesq_wb_std": 0.7096,
+  "stoi_mean": 0.8893,
+  "stoi_std": 0.0879,
+  "si_sdr_db_mean": 13.7212,
+  "si_sdr_valid_count": 848,
+  "rtf": 0.003876,
+  "total_params": 48245,
+  "trainable_params": 23669,
+  "fixed_delay_samples": 0,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "pred_dir": "/content/out_val_gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b30_ep30"
+}
