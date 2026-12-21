@@ -20,7 +20,7 @@ Arayüzü [http://127.0.0.1:7860](http://127.0.0.1:7860) adresinden aç. Başka 
 | U-Net | Projedeki `unet/model.py` | [Scratch best](https://drive.google.com/file/d/15vIrYG0PfLDyyUO184r3H4kDxXlOc0hb/view) |
 | Demucs | `denoiser.pretrained.dns48(pretrained=False)` | [E6 best](https://drive.google.com/file/d/1NbuCa0_N-1TDe0SWNTD-gTnvAqW-yt6z/view) |
 | GTCRN | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) ve eğitim notebook'undaki STFT ayarları | [E4 best](https://drive.google.com/file/d/1LnW7G67k4tTqG3SbhXpvUDpHpB-5Xwol/view) |
-| GTCRN E6 (epoch 5) | Aynı GTCRN mimarisi ve STFT ayarları | [Ortak Drive](https://drive.google.com/drive/u/0/folders/1Yzcn_3XrWIG39mD3cZMGNuk3N2RsAyqU) içindeki `03_checkpoints/gtcrn/gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42/` |
+| GTCRN E6 (epoch 5) | Aynı GTCRN mimarisi ve STFT ayarları | [E6 epoch 5 best](https://drive.google.com/file/d/13xdu9U0hJoz8V_duH4ssVGkxbY4IdM8u/view) |
 
 Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle, belirtilen ağırlıkları aşağıdaki adlarla yerleştir ve GTCRN deposunu klonla.
 
