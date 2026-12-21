@@ -14,7 +14,6 @@
       <nav aria-label="Ana menü">
         <button class="nav-link active" data-page="lab">Laboratuvar</button>
         <button class="nav-link" data-page="compare">Karşılaştırma</button>
-        <button class="nav-link" data-page="experiments">Deneyler</button>
       </nav>
       <div class="connection" id="connection"><span class="status-dot"></span><span>Bağlanıyor</span></div>
     </div>
@@ -70,12 +69,6 @@
       <div class="section-intro"><div class="kicker"><span></span> ORTAK DEĞERLENDİRME</div><h1>Model <em>karşılaştırma.</em></h1><p>VoiceBank + DEMAND veri setindeki ölçülmüş sonuçları karşılaştır.</p></div>
       <div class="compare-controls"><div class="segments" id="split-tabs"><button data-split="fair_test" hidden>Ortak test · 824</button><button class="active" data-split="val">Doğrulama · 848</button><button data-split="test">Önceki test · 824</button></div><div class="segments" id="metric-tabs"><button class="active" data-metric="pesq">PESQ</button><button data-metric="stoi">STOI</button><button data-metric="sisdr">SI-SDR</button><button data-metric="rtf" id="rtf-tab">RTF</button><button data-metric="rtf_gpu" hidden>GPU RTF</button></div></div>
       <div class="panel comparison"><div class="overview-header"><div><h2 id="chart-title">PESQ (WB)</h2><p id="chart-description">Konuşma kalitesi · yüksek daha iyi</p></div></div><div id="chart" class="chart"></div><div class="table-scroll"><table><thead><tr><th>Yöntem / deney</th><th>PESQ ↑</th><th>STOI ↑</th><th>SI-SDR ↑</th><th id="rtf-column">RTF ↓</th><th id="gpu-rtf-column" hidden>GPU RTF ↓</th><th>Parametre</th></tr></thead><tbody id="results-table"></tbody></table></div><p id="comparison-note" class="table-note">RTF değerleri deneylerin kendi donanımında ölçülmüştür. Boş değerler henüz bu veri seti için raporlanmamıştır.</p></div>
-    </section>
-    <section class="page" id="experiments-page" hidden>
-      <div class="section-intro"><div class="kicker"><span></span> ARAŞTIRMA PROTOKOLÜ</div><h1>Deney <em>defteri.</em></h1><p>Veri ayrımını, model mimarilerini ve transfer öğrenme deneylerini incele.</p></div>
-      <div class="split-grid"><article class="panel split"><span>EĞİTİM</span><strong>10.724</strong><small>26 konuşmacı · 16 kHz</small></article><article class="panel split"><span>DOĞRULAMA</span><strong>848</strong><small>2 konuşmacı · p230, p274</small></article><article class="panel split"><span>RESMÎ TEST</span><strong>824</strong><small>2 konuşmacı · p232, p257</small></article></div>
-      <div class="panel experiment-panel"><h2>Model geçmişi</h2><div id="experiment-list"></div></div>
-      <div class="panel protocol"><h2>Deney protokolü</h2><p>Model ve hiperparametre seçimi doğrulama setinde yapılır. Resmî test seti bağımsız olarak değerlendirilir.</p><p>Türkçe genelleme deneyi 30 temiz kayıt ve 360 gürültülü karışımdan oluşacak şekilde planlandı.</p></div>
     </section>
     <footer><span>SonicLab · Ses İşleme Projesi</span><span>VoiceBank + DEMAND <b>·</b> 2026</span></footer>
   </main>

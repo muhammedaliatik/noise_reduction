@@ -400,7 +400,7 @@ function drawPlots() {
 }
 
 function navigate(page) {
-  if (!['lab', 'compare', 'experiments'].includes(page)) page = 'lab';
+  if (!['lab', 'compare'].includes(page)) page = 'lab';
   if (page !== 'lab') audio.pause();
   $$('.page').forEach((section) => section.hidden = section.id !== `${page}-page`);
   $$('.nav-link').forEach((button) => button.classList.toggle('active', button.dataset.page === page));
@@ -456,20 +456,6 @@ function renderComparison() {
   }));
 }
 
-function renderExperiments() {
-  const entries = [
-    ['Spectral Gating', 'Kilitli DSP ayarı', 'stationary=True · prop_decrease=0.75 · n_std_thresh_stationary=1.5. PESQ 1.8188 (val), 2.3432 (test).'],
-    ['2D STFT U-Net', 'Mali · Scratch · 20 epoch', 'İki pilot kayıp deneyi. Seçilen compressed hybrid kaybıyla eğitim tamamlandı. PESQ 2.4222 (val), 2.7190 (test).'],
-    ['Demucs dns48', 'Bayram · E0, E1, E3, E5, E6, E7 deneyleri', 'E6 fine-tune için PESQ 2.5559 (val), 2.7911 (ortak test). E0 zero-shot ile kıyaslanabilir.'],
-    ['GTCRN DNS3', 'Caner · E0–E7', 'E6 epoch 5 doğrulamada PESQ 2.2154 aldı. Ortak testteki GTCRN E4 skoru 2.6660; E6 için ortak test ölçümü bekleniyor.']
-  ];
-  $('#experiment-list').replaceChildren(...entries.map(([name,title,description]) => {
-    const article = document.createElement('article'); article.className = 'experiment-entry';
-    article.innerHTML = `<strong>${name}</strong><div><b>${title}</b><p>${description}</p></div>`;
-    return article;
-  }));
-}
-
 $$('.nav-link').forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.page; navigate(button.dataset.page); }));
 $$('[data-go]').forEach(button => button.addEventListener('click', () => { location.hash = button.dataset.go; navigate(button.dataset.go); }));
 window.addEventListener('hashchange', () => navigate(location.hash.slice(1)));
@@ -506,7 +492,6 @@ fetch('/static/results.json').then(response => response.json()).then(data => {
   buildStats();
   renderComparison();
 }).catch(() => {});
-renderExperiments();
 connect();
 loadSample('traffic');
 navigate(location.hash.slice(1));
