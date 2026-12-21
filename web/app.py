@@ -12,7 +12,6 @@ from pathlib import Path
 WEB_DIR = Path(__file__).resolve().parent
 ROOT = WEB_DIR.parent
 RUNTIME = WEB_DIR / ".runtime"
-WEIGHTS = RUNTIME / "model_weights"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(RUNTIME / "deps"))
 sys.path.insert(0, str(RUNTIME / "gtcrn-source"))
@@ -20,16 +19,12 @@ sys.path.insert(0, str(RUNTIME / "gtcrn-source"))
 import numpy as np
 from flask import Flask, jsonify, request, send_file
 from scipy.io import wavfile
+from web.model_weights import CHECKPOINTS, WEIGHTS
 
 SR = 16000
 MAX_SECONDS = 120
 LOCK = threading.Lock()
-MODEL_FILES = {
-    "unet": "unet_scratch_best.pt",
-    "demucs": "demucs_E6_best.pt",
-    "gtcrn": "gtcrn_E4_best.pt",
-    "gtcrn_e6": "gtcrn_dns3_E6_adamw_lr5e-5_fixed_s42_b5_ep05_best.pt",
-}
+MODEL_FILES = {method: checkpoint[0] for method, checkpoint in CHECKPOINTS.items()}
 MODELS = ("spectral_gating", "unet", "demucs", "gtcrn", "gtcrn_e6")
 app = Flask(__name__, static_folder=str(WEB_DIR / "static"))
 app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024

@@ -12,6 +12,8 @@ Proje kök dizininde PowerShell ile:
 
 Arayüzü [http://127.0.0.1:7860](http://127.0.0.1:7860) adresinden aç. Başka bir Python kurulumu için `SONICLAB_PYTHON`, başka bir port için `SONICLAB_PORT` ortam değişkenini ayarlayabilirsin.
 
+Başlatma scripti eksik model ağırlıklarını aşağıdaki Drive bağlantılarından otomatik indirir. İndirilen dosyaların SHA-256 özeti doğrulanır ve ağırlıklar `web/.runtime/model_weights/` altında saklanır. Mevcut ağırlıklar tekrar indirilmez. Sadece ağırlıkları hazırlamak için `python web/model_weights.py` komutunu da kullanabilirsin. Drive erişimi başarısız olursa uygulama mevcut modellerle açılır ve terminal ilgili dosyanın bağlantısını gösterir.
+
 ## Model bağlantıları
 
 | Yöntem | Çıkarım | Kaynak ağırlık |
@@ -22,7 +24,7 @@ Arayüzü [http://127.0.0.1:7860](http://127.0.0.1:7860) adresinden aç. Başka 
 | GTCRN | [GTCRN](https://github.com/Xiaobin-Rong/gtcrn) ve eğitim notebook'undaki STFT ayarları | [E4 best](https://drive.google.com/file/d/1LnW7G67k4tTqG3SbhXpvUDpHpB-5Xwol/view) |
 | GTCRN E6 (epoch 5) | Aynı GTCRN mimarisi ve STFT ayarları | [E6 epoch 5 best](https://drive.google.com/file/d/13xdu9U0hJoz8V_duH4ssVGkxbY4IdM8u/view) |
 
-Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle, belirtilen ağırlıkları aşağıdaki adlarla yerleştir ve GTCRN deposunu klonla.
+Bu bilgisayarda model ağırlıkları ve gerekli paketler `web/.runtime/` altında hazırlanmıştır. Büyük ağırlık dosyaları Git dışında tutulur. Başka bir bilgisayarda kurulum için bağımlılıkları `web/requirements.txt` ile yükle ve GTCRN deposunu klonla. Başlatma scripti ağırlıkları aşağıdaki adlarla kaydeder. Gerekirse aynı konuma elle de yerleştirilebilirler.
 
 ```text
 web/.runtime/model_weights/unet_scratch_best.pt

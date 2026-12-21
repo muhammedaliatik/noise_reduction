@@ -5,3 +5,4 @@ torch>=2.0
 noisereduce==3.0.3
 denoiser==0.1.5
 einops>=0.8
+gdown>=5,<8

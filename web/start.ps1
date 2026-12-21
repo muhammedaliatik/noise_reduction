@@ -14,6 +14,10 @@ if ($env:SONICLAB_PYTHON) {
 
 Push-Location $projectRoot
 try {
+    & $python 'web/model_weights.py'
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning 'Bazi checkpoint dosyalari indirilemedi. Mevcut modellerle uygulama aciliyor.'
+    }
     & $python 'web/app.py'
 } finally {
     Pop-Location
